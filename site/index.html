@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum computing outlook</title>
+<meta name="claude:search" content="A research report on the state of quantum computing as of December 2026, covering hardware, error correction, quantum advantage claims, applications, the investment landscape and post-quantum cryptography. It opens with a two-lane timeline contrasting when fault-tolerant machines are expected with when encryption deadlines fall, followed by sourced sections with tables. Also an industry briefing, technology outlook or market overview.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e8f2ec);--soft:light-dark(#4a4f57,#a9bcb1);
+--green:light-dark(#00a862,#0f4f31);--onGreen:light-dark(#04140c,#eafaf2);--mist:light-dark(#eafaf2,#0d2219);
+--rule:light-dark(#d9e2dd,#1f3a2c);--link:light-dark(#006b3e,#5fd49c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;max-width:20ch}
+h2{font-size:clamp(24px,3.2vw,34px);margin:72px 0 18px;max-width:28ch;padding-top:22px;border-top:3px solid var(--ink)}
+h3{font-size:20px;font-weight:600;margin:36px 0 10px}
+p,li{max-width:70ch}
+a{color:var(--link);text-underline-offset:2px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header .kick{font-size:14px;color:var(--soft);margin:0 0 14px}
+header .lede p{font-size:17px;margin:22px 0 0;max-width:78ch}
+.caveat{background:var(--mist);border-left:4px solid var(--green);padding:14px 18px;margin-top:22px;max-width:78ch}
+.caveat p{margin:0;font-size:15px}
+.hero{background:var(--green);color:var(--onGreen)}
+.hero h2{border:0;margin:0 0 6px;padding:0;font-size:clamp(22px,2.6vw,30px);max-width:none}
+.hero .sub{margin:0 0 26px;font-size:15px;opacity:.9}
+.tl{display:grid;grid-template-columns:110px repeat(7,minmax(0,1fr));gap:0;border-top:2px solid currentColor}
+.tl .yr{font:600 clamp(18px,2.2vw,26px)/1 "Space Grotesk",sans-serif;padding:12px 8px 10px;border-left:1px solid color-mix(in srgb,currentColor 35%,transparent)}
+.tl .yr.now{background:var(--onGreen);color:var(--green)}
+.tl .lane{font:600 14px/1.25 Inter,sans-serif;padding:12px 10px 12px 0;border-top:1px solid color-mix(in srgb,currentColor 35%,transparent)}
+.tl .c{font-size:13.5px;line-height:1.35;padding:12px 8px;border-left:1px solid color-mix(in srgb,currentColor 35%,transparent);border-top:1px solid color-mix(in srgb,currentColor 35%,transparent)}
+.tl .corner{border:0}
+.hero .foot{font-size:13px;margin:16px 0 0;opacity:.85}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);border-bottom:1px solid var(--rule);background:var(--bg);white-space:nowrap}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:6px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--mist);outline:2px solid var(--green)}
+main h2:first-child{margin-top:8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:18px 0 6px}
+th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:9px 10px;vertical-align:top}
+tr:first-child td:first-child{font-weight:inherit}
+td:first-child{font-weight:600}
+.note{font-size:14px;color:var(--soft);max-width:none}
+strong{font-weight:600}
+footer{border-top:1px solid var(--rule);color:var(--soft);font-size:14px}
+@media(max-width:760px){
+ .tl{display:block;border-top:0}
+ .tl .corner,.tl .yr,.tl .lane{display:none}
+ .tl .c{display:block;border-left:0;padding:8px 0 10px}
+ .tl .c[data-y]::before{content:attr(data-y) " · " attr(data-l);display:block;font:600 13px/1.3 Inter,sans-serif;opacity:.85;margin-bottom:2px}
+ .tl .c:empty{display:none}
+}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<p class="kick">Research report · as of 20 December 2026</p>
+<h1>Quantum Computing Clears Thresholds, Still Awaits Payoff</h1>
+<div class="lede"><p>As of December 2026, quantum computing has passed its main scientific milestones but has not yet delivered commercial value. Physical two-qubit gate fidelities now exceed 99.9% on trapped-ion hardware. Error correction works below threshold and in 2026 gained the missing pieces for universal logic, such as magic-state cultivation. Several machines run tasks that today's best classical methods cannot match. Yet no peer-reviewed result shows a quantum computer beating the best classical method on a problem anyone would pay to solve, and classical algorithms, GPUs and AI keep closing the gaps vendors claim. Vendors, DARPA and outside experts converge on early fault-tolerant machines (roughly 100–200 logical qubits) around 2029, and on "utility-scale" systems around 2033 or later. Money has moved faster than the technology. Start-up funding hit records in 2025–26 and Quantinuum listed at about $17.6B on roughly $31M of annual revenue, but most listed pure-plays fell 20–61% in 2026 amid dilution and acquisition-driven growth. The most concrete near-term effect is on security. Estimates of the hardware needed to break RSA-2048 have fallen about 200× since 2019, expert surveys put a cryptographically relevant quantum computer at 28–49% likely within ten years, and governments have locked in post-quantum cryptography (PQC) deadlines that cluster on 2030 and 2035.</p></div>
+<div class="caveat"><p><em>Sourcing caveat: many primary sites (science.org, ibm.com, quantinuum.com, darpa.mil, arxiv.org and others) could not be opened while this research was done. Many 2026 figures below therefore come from search-result snippets, trade press or company releases rather than full primary documents. Single-source, secondary-only or company-reported figures are flagged inline. Read them as "as reported", not independently verified.</em></p></div>
+</div></header>
+
+<section class="band hero" aria-labelledby="tl-h"><div class="wrap">
+<h2 id="tl-h">Two clocks: building fault tolerance, and defending against it</h2>
+<p class="sub">Milestones and targets from the report. Years after 2026 are vendor, agency or regulatory targets, not certainties.</p>
+<div class="tl" id="tl"></div>
+<p class="foot">Sources and caveats for each milestone are in the sections below.</p>
+</div></section>
+
+<nav class="scroll" aria-label="Sections"><a href="#hardware">Hardware</a><a href="#error-correction">Error correction</a><a href="#applications">Applications</a><a href="#investment">Investment</a><a href="#security">Security and policy</a><a href="#conclusion">Conclusion</a></nav>
+
+<main class="band"><div class="wrap">
+<h2 id="hardware">Trapped ions lead on fidelity, neutral atoms on scale, and no modality has won</h2>
+<p>The hardware race has split into three credible camps, with no consensus winner. <strong>Trapped ions</strong> hold the fidelity records. Quantinuum's 98-qubit Helios recorded <strong>99.921% two-qubit and 99.9975% single-qubit fidelity</strong> with all-to-all connectivity, in a Sandia evaluation published in Nature in June 2026 (<a href="https://www.nature.com/articles/s41586-026-10676-4">Nature</a>; <a href="https://thequantuminsider.com/2026/06/18/researchers-publish-peer-reviewed-results-on-quantinuums-helios-quantum-computer/">The Quantum Insider</a>). It is the only 2026 flagship with independent, peer-reviewed benchmarking of the full system. IonQ claims a higher <strong>&gt;99.99% two-qubit fidelity</strong> (October 2025) using Oxford Ionics' electronic qubit control, but that is a company announcement rather than a full-system benchmark (<a href="https://www.oxionics.com/announcements/ionq-achieves-landmark-result-setting-new-world-record-in-quantum-computing-performance/">Oxford Ionics</a>). <strong>Superconducting</strong> chips trade fidelity for speed. China's 105-qubit Zuchongzhi 3.0 reports 99.62% two-qubit fidelity (<a href="https://link.aps.org/doi/10.1103/PhysRevLett.134.090601">PRL</a>). Rigetti's 108-qubit Cepheus reached general availability in April 2026 after a delay of about three months, and improved from 99.1% to <strong>99.5% median two-qubit fidelity</strong> by November (<a href="https://www.nasdaq.com/press-release/rigetti-announces-general-availability-108-qubit-system-2026-04-07">Nasdaq release</a>; <a href="https://finance.biggo.com/news/US_RGTI_2026-11-10">BigGo Finance</a>). Those error rates are still roughly 5–10× worse than the best ions. <strong>Neutral atoms</strong> are the fastest-rising challenger. Arrays have reached about 10,000 atoms, and in March 2026 Google, the leading superconducting group, opened a neutral-atom hardware program in Boulder alongside its superconducting work. That is the clearest sign yet that the field is hedging across modalities (<a href="https://thequantuminsider.com/2026/03/24/google-paves-a-two-lane-quantum-roadmap-by-adding-neutral-atom-systems/">The Quantum Insider</a>).</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Modality</th>
+<th>Best two-qubit fidelity (2025–26)</th>
+<th>Scale per system (2026)</th>
+<th>Main weakness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trapped ion</td>
+<td>99.921% (Helios, peer-reviewed); &gt;99.99% (IonQ, company claim)</td>
+<td>~100 qubits (Helios 98; IonQ 256-qubit system in testing)</td>
+<td>Slow gates; 2D trap scaling unproven commercially</td>
+</tr>
+<tr>
+<td>Superconducting</td>
+<td>~99.5–99.7% (Rigetti, USTC); Google/IBM figures not re-verified</td>
+<td>105–156 per chip; IBM targeting 3×120-qubit linked modules</td>
+<td>Wiring, cryogenics, fidelity ceiling</td>
+</tr>
+<tr>
+<td>Neutral atom</td>
+<td>~99.5% class (not re-verified)</td>
+<td>Arrays of ~10,000 atoms; 140–256+ in commercial systems</td>
+<td>Slow cycles, atom loss in deep circuits</td>
+</tr>
+<tr>
+<td>Photonic</td>
+<td>Different metrics</td>
+<td>No utility-scale system; facilities under construction</td>
+<td>Photon loss; facility-scale builds</td>
+</tr>
+<tr>
+<td>Topological</td>
+<td>None demonstrated</td>
+<td>8-qubit design claimed</td>
+<td>Underlying physics disputed</td>
+</tr>
+</tbody>
+</table></div>
+<p class="note"><em>Table synthesized from the cited sources in this section. Rows marked "not re-verified" rest on background knowledge, not 2026 primary data.</em></p>
+<h3>Roadmaps in 2026: on-time chips, a conspicuous silence, and re-baselining</h3>
+<p>Delivery records separate the credible roadmaps from the aspirational ones. IBM delivered its 120-qubit Nighthawk and its Loon fault-tolerance test chip on schedule in November 2025 (<a href="https://www.qntonsol.com/learn/ibm-quantum-roadmap-to-starling.html">qntonsol</a>). But <strong>Kookaburra</strong>, the first qLDPC memory module due in 2026 and on the critical path to IBM's 2029 Starling system, was absent from IBM's November 2026 developer-conference materials and updated roadmap. IBM has not said whether it slipped or was redesigned (<a href="https://postquantum.com/engineering-news/ibm-quantum-roadmap-kookaburra/">PostQuantum</a>). This rests on third-party analysis, because IBM's roadmap page could not be fetched. Quantinuum says its next machine, Sol, is in system integration with completion expected in Q1 2027, on the way to a fault-tolerant Apollo in 2029 (<a href="https://www.benzinga.com/news/26/11/62962441/quantinuum-q3-2026-earnings-call-transcript">Benzinga transcript</a>). IonQ sold its first 256-qubit chip-based system in Q1 2026 and has contracted one to NVIDIA, but delivery in 2026 is unconfirmed (<a href="https://www.sec.gov/Archives/edgar/data/0001824920/000119312526449779/ionq-ex99_1.htm">IonQ Q3 2026 8-K</a>). QuEra's current target of 100 logical qubits in 2029 replaces an earlier plan for the same milestone in 2026, which amounts to a re-baseline (secondary source: <a href="https://news.lavx.hu/article/neutral-atom-quantum-computing-targets-logical-qubits-for-the-fault-tolerant-era">lavx summary</a>). PsiQuantum broke ground on its Brisbane site in June 2026, but its cryoplant is not due until the second half of 2027 (<a href="https://www.hpcwire.com/off-the-wire/psiquantum-breaks-ground-on-australian-site-for-utility-scale-quantum-computer/">HPCwire</a>).</p>
+<p>The highest-risk path remains Microsoft's topological qubit. In June 2026 a Nature critique by Henry Legg (St Andrews) argued that Microsoft's Majorana signatures can be explained by conventional physics, and alleged selective data presentation. Microsoft's Chetan Nayak replied that the critic offers no model that explains all the data (<a href="https://www.techbuzz.ai/articles/nature-paper-challenges-microsoft-s-quantum-breakthrough-claims">Tech Buzz</a>). As of December 2026 no peer-reviewed demonstration of a working topological qubit operation exists (<a href="https://quantumzeitgeist.com/microsoft-majorana-qubit-claims/">Quantum Zeitgeist</a>). Amazon's cat-qubit approach promises up to 90% lower error-correction overhead. However, its only public prototype, Ocelot (February 2025), cut logical error just from 1.72% to 1.65% when the code size grew from distance 3 to distance 5 (<a href="https://physicsworld.com/a/cat-qubits-open-a-faster-track-to-fault-tolerant-quantum-computing/">Physics World</a>).</p>
+<h2 id="error-correction">Error correction became a toolkit in 2026, but logical errors remain orders of magnitude too high</h2>
+<p>Quantum error correction (QEC) spreads each "logical" qubit across many physical qubits so that errors can be detected and fixed. It works only when physical error rates sit below a threshold, and the key test of scalability is whether logical errors fall as the code grows. Google's Willow chip passed that test in December 2024. Each step up in surface-code distance (3→5→7) cut the logical error rate by a factor of <strong>Λ = 2.14</strong>, and the distance-7 memory reached <strong>0.143% error per cycle</strong> using 101 physical qubits (<a href="https://arxiv.org/abs/2408.13687">arXiv 2408.13687</a>). In 2026 the field moved from protecting idle memory toward the components of universal computation. Google demonstrated <strong>magic-state cultivation</strong> on Willow, published in Science in October 2026. It cut error about <strong>40×</strong> relative to uncultivated states, reaching roughly 99.99% logical fidelity for T-states, a resource needed for any non-trivial fault-tolerant algorithm. Google itself says "plenty of technical challenges" remain before this works at scale (<a href="https://blog.google/innovation-and-ai/models-and-research/quantum-computing/magic-state-cultivation-quantum-computing/">Google blog</a>; <a href="https://postquantum.com/quantum-research/google-magic-state-cultivation/">PostQuantum</a>).</p>
+<h3>Logical-qubit records depend on how a "logical qubit" is defined</h3>
+<p>Logical-qubit headline numbers are not comparable across groups, and readers should check which metric each claim uses. In a February 2026 preprint, Quantinuum ran <strong>94 error-detected</strong> and <strong>48 error-corrected</strong> logical qubits on the 98-qubit Helios, with logical error rates 10–100× below physical ones. Error detection, however, is weaker than error correction (<a href="https://arxiv.org/pdf/2602.22211v1">arXiv 2602.22211</a>; <a href="https://quantumcomputingreport.com/quantinuum-implements-high-rate-iceberg-codes-on-helios-processor/">Quantum Computing Report</a>). In October 2026 Quantinuum claimed a <strong>99.9995% logical fidelity</strong> and roughly 12× error suppression per code-distance step, against Google's 2.14 in 2024. Those figures come from a press release that could not be opened, and critics note that the result mainly measures logical <em>memory</em>, not a full logical gate set (<a href="https://www.quantinuum.com/press-releases/quantinuum-breaks-error-correction-world-record-by-10x-validating-its-leading-path-to-fault-tolerant-quantum-computing-by-2029">Quantinuum press release</a>; <a href="https://thequbitreport.com/research-breakthroughs/2026/10/19/quantinuum-breaks-error-correction-world-record-is-this-just-chest-puffing-or-a-substantive-milestone/">The Qubit Report</a>). QuEra claims algorithms on <strong>up to 96 logical qubits</strong> with Harvard. That figure comes from a company press release and could not be matched to a specific peer-reviewed paper (<a href="https://www.quera.com/press-releases/quera-computing-marks-record-2025-as-the-year-of-fault-tolerance-and-over-230m-of-new-capital-to-accelerate-industrial-deployment">QuEra</a>). One tracker counts only fully error-corrected, non-post-selected logical qubits and lists the record as <strong>8</strong>, which shows how much these numbers depend on definition (low-authority source: <a href="https://quantumcomputingvalley.com/stack/logical-qubit-record/">Quantum Computing Valley</a>). Every result so far is either a memory experiment or a shallow logical circuit. Useful algorithms need logical error rates around 10⁻⁹ to 10⁻¹², while today's experiments sit around 10⁻³ to 10⁻⁵ per operation.</p>
+<p>Engineering, not physics, now sets the pace. The field is converging on a mix-and-match design: compact qLDPC codes (such as IBM's [[144,12,12]] "gross code") to store qubits, surface or color codes to compute, and magic-state cultivation in place of large distillation factories. The price of the qubit savings is harder decoding. Real-time decoders must keep up with roughly 1 µs error-correction cycles and meet a 10 µs reaction-time budget. IBM's Relay-BP decoder, which fits on an FPGA at 24 ns per iteration for the gross code, is one answer (<a href="https://arxiv.org/abs/2506.01779">arXiv 2506.01779</a>; <a href="https://arxiv.org/html/2510.21600v1">arXiv 2510.21600</a>).</p>
+<h3>Smarter algorithms have cut the hardware needed to break RSA 200-fold</h3>
+<p>Algorithm and architecture advances have reduced the estimated cost of useful fault-tolerant tasks as much as hardware progress has. Breaking RSA-2048 was estimated to need <strong>20 million noisy qubits</strong> in 2019. Craig Gidney's May 2025 estimate put it at <strong>under 1 million qubits and under a week</strong> (<a href="https://arxiv.org/abs/2505.15917">arXiv 2505.15917</a>). In February 2026, Iceberg Quantum's "Pinnacle" architecture used qLDPC codes to reach <strong>about 98,000 qubits for a roughly one-month run</strong>, revised to about 94,000 in May (<a href="https://arxiv.org/abs/2602.11457">arXiv 2602.11457</a>). Neutral-atom proposals claim roughly 10,000–14,000 qubits at much longer runtimes. Those figures come from search snippets of papers that could not be read (<a href="https://thequantuminsider.com/2026/03/31/q-day-just-got-closer-three-papers-in-three-months-are-rewriting-the-quantum-threat-timeline/">The Quantum Insider</a>). Every one of these estimates assumes 0.1% physical error held uniformly across 10⁵–10⁶ qubits, plus fast control. Scott Aaronson said he had "no idea" how much Pinnacle shortens the timeline, and Gidney reportedly flagged its harder decoding problem (<a href="https://scottaaronson.blog/?p=9564">Shtetl-Optimized</a>; <a href="https://postquantum.com/post-quantum/pinnacle-architecture-break-rsa-2048-critical/">PostQuantum</a>). A 2026 preprint puts chemically accurate simulation of the FeMoco enzyme cofactor, a long-standing chemistry benchmark, at about 89,000 physical qubits in under a month (snippet only: <a href="https://arxiv.org/pdf/2605.30455.pdf">arXiv 2605.30455</a>).</p>
+<h3>Vendors and DARPA aim for 2029, with utility-scale systems around 2033</h3>
+<p>Official timelines are unusually consistent. IBM restated in October 2026 its target of a fault-tolerant Starling system in 2029, with about 200 logical qubits running 100 million gates, followed by Blue Jay (about 2,000 logical qubits) in 2033 or later (<a href="https://www.hpcwire.com/off-the-wire/ibm-advances-to-stage-c-of-darpa-quantum-benchmarking-initiative/">HPCwire</a>; <a href="https://www.datacenterdynamics.com/en/news/ibm-updates-quantum-computing-roadmap-to-deliver-starling-system-by-2029/">DCD</a>). Quantinuum also targets fault tolerance by 2029, though its own disclaimers say Apollo may miss that date (<a href="https://www.quantinuum.com/press-releases/quantinuum-breaks-error-correction-world-record-by-10x-validating-its-leading-path-to-fault-tolerant-quantum-computing-by-2029">Quantinuum</a>). DARPA's Quantum Benchmarking Initiative asks whether any approach can reach a machine whose computational value exceeds its cost by about 2033; the 2033 date was not re-verified from DARPA's own text. On 7 October 2026 it moved <strong>Atom Computing, Diraq, IBM and IonQ</strong> into its final Stage C verification phase. They join <strong>Microsoft and PsiQuantum</strong>, which entered through an earlier program. DARPA says advancement is staggered, so companies not yet named, including Quantinuum and QuEra, have not been rejected (<a href="https://www.darpa.mil/news/2026/four-more-teams-enter-quantum-benchmarking-initiative-final-stage">DARPA</a>; <a href="https://www.hpcwire.com/2026/10/07/atom-computing-diraq-ibm-and-ionq-advance-to-darpa-qbi-stage-c/">HPCwire</a>). Aaronson called a fault-tolerant machine running Shor's algorithm before November 2028 "a live possibility" in December 2025. By August 2026 he described scalable fault tolerance as "still in the future" (<a href="https://scottaaronson.blog/?p=9425">Shtetl-Optimized</a>; <a href="https://scottaaronson.blog/?cat=4">Shtetl-Optimized</a>).</p>
+<h2 id="applications">Classical computing keeps catching up with "advantage" claims, leaving a narrow window for real applications</h2>
+<p>Quantum advantage now exists in a narrow sense: quantum machines outperform current classical methods on some tasks. Aaronson wrote in August 2026 that it is "no longer an open question" barring a surprise in complexity theory, while "actual usefulness is still a question" (<a href="https://scottaaronson.blog/?cat=4">Shtetl-Optimized</a>; <a href="https://contentlora.com/analysis/quantum-advantage-debate">ContentLora summary, secondary</a>). Skeptic Gil Kalai still disputes that true advantage has been reached (<a href="https://gilkalai.wordpress.com/2026/03/10/scott-aaronsons-view-of-my-view-about-quantum-computing/">Kalai</a>). Random-circuit sampling is broadly accepted as beyond classical reach and broadly accepted as useless. Google's October 2025 "Quantum Echoes" experiment claimed the first <em>verifiable</em> advantage, running <strong>13,000× faster</strong> than the best classical algorithms on a top supercomputer. However, Google's own team says the molecular NMR demonstration attached to it "isn't beyond classical yet" (<a href="https://research.google/blog/a-verifiable-quantum-advantage/">Google Research</a>; <a href="https://spectrum.ieee.org/quantum-echoes">IEEE Spectrum</a>). The pattern since then has been a claim followed by a classical rebuttal within weeks to months. D-Wave's March 2025 annealing "supremacy" result in Science was partly reproduced with tensor networks by Flatiron and EPFL, and D-Wave disputes the rebuttals (<a href="https://www.hpcwire.com/2025/03/13/d-wave-reports-quantum-supremacy-stirs-immediate-challenge-and-rebuttal/">HPCwire</a>). IBM announced three advantage experiments on 30 July 2026 (<a href="https://newsroom.ibm.com/2026-07-30-ibm-and-algorithmiq-demonstrate-quantum-advantage,-establishing-a-framework-for-trusted-quantum-computation-beyond-classical-verification">IBM</a>). Within six weeks a preprint reproduced the IBM–University of Chicago experiment on <strong>256 NVIDIA H100 GPUs in 37.3 minutes</strong>, though the Algorithmiq and Qedma claims remain unrebutted (<a href="https://www.technology.org/2026/09/07/ibm-quantum-advantage-verified-classical-response/">Technology.org</a>; <a href="https://postquantum.com/industry-news/ibm-three-quantum-advantage-papers/">PostQuantum</a>). Q-CTRL and IBM claimed a "3,000×" materials speedup on a Fermi–Hubbard model in May 2026. This is vendor-reported and has not been independently checked (<a href="https://q-ctrl.com/blog/q-ctrl-delivers-3-000x-speedup-in-materials-discovery-for-the-energy-sector-with-quantum-computing-and-demonstrates-evidence-of-practical-quantum-advantage">Q-CTRL</a>).</p>
+<h3>Chemistry has the strongest case, but classical methods solved its flagship benchmark</h3>
+<p>Simulating quantum systems, meaning molecules and correlated materials, remains the most credible useful application. In 2026, however, classical methods achieved what was long presented as a quantum-only goal. A DMRG-based calculation reached <strong>chemical accuracy for the FeMoco cofactor model</strong>, reported published in Science Advances in October 2026 (<a href="https://www.alphaxiv.org/abs/2601.04621">alphaXiv 2601.04621</a>). A Chinese supercomputer team reportedly simulated the 76-orbital FeMoco model in 105 minutes (secondary source: <a href="https://www.eurasiareview.com/23112026-seven-iron-atoms-and-the-real-test-of-quantum-advantage-oped/">Eurasia Review</a>). A December 2025 analysis estimates that chemistry stays classically tractable up to about <strong>200 logical qubits</strong>, which pushes useful chemistry advantage into the fault-tolerant era (<a href="https://arxiv.org/abs/2512.13657">arXiv 2512.13657</a>; full text not read). Machine-learned force fields have also crossed from "promising" to "practically useful" for many tasks (<a href="https://arxiv.org/pdf/2511.20976">AI4X roadmap</a>). Quantum's defensible niche is narrowing toward real-time dynamics and strongly correlated systems at scale.</p>
+<p>The evidence for optimization, finance and machine learning is weak. A 2025 Nature Communications analysis found that every examined method for avoiding barren plateaus, which covers most standard variational and many quantum-ML algorithms, can be efficiently simulated classically (<a href="https://arxiv.org/html/2312.09121v3">arXiv 2312.09121</a>). 2026 preprints argue that QAOA shows no advantage on spin-glass and sparse optimization problems (<a href="https://arxiv.org/html/2607.08708v1">arXiv 2607.08708</a>; <a href="https://arxiv.org/pdf/2604.00607">arXiv 2604.00607</a>). John Preskill's assessment still holds: no proposed application of commercial value on noisy, uncorrected hardware has demonstrated advantage (<a href="https://arxiv.org/html/2502.17368v2">arXiv 2502.17368</a>).</p>
+<h3>Enterprise results are proofs of concept, measured against weak baselines</h3>
+<p>Enterprise results from 2024–2026 are real, but almost all are pilots compared against a weaker baseline. HSBC and IBM reported "up to 34%" better prediction of bond-trade fills, measured against HSBC's own classical model on historical data, not live trading (<a href="https://www.hsbc.com/news-and-views/news/media-releases/2025/hsbc-demonstrates-worlds-first-known-quantum-enabled-algorithmic-trading-with-ibm">HSBC</a>; <a href="https://fortune.com/2025/09/25/hsbc-quantum-computing-bond-trading-cusp-of-a-new-frontier/">Fortune</a>). IonQ, AstraZeneca, AWS and NVIDIA reported a <strong>20× speedup</strong> in a chemistry workflow, but relative to earlier quantum workflows rather than the best classical chemistry (<a href="https://investors.ionq.com/news/news-details/2025/IonQ-Speeds-Quantum-Accelerated-Drug-Development-Application-With-AstraZeneca-AWS-and-NVIDIA/default.aspx">IonQ</a>). JPMorgan and Quantinuum's <strong>certified randomness</strong> result in Nature (71,313 certified bits of entropy) is a genuine scientific first with niche cryptographic uses (<a href="https://www.jpmorgan.com/technology/news/certified-randomness">JPMorgan</a>). Production deployments are concentrated in quantum annealing. NTT DOCOMO reportedly cut peak network signaling by 65.3% using a D-Wave-powered optimizer, but this was found only via a secondary aggregator, and no advantage over classical solvers has been established (<a href="https://newmarketpitch.com/blogs/news/quantum-computing-real-adoption">newmarketpitch</a>). A March 2026 enterprise survey states that advantage has "not yet been demonstrated for enterprise applications" (<a href="https://reports.zapataquantum.com/">Zapata</a>).</p>
+<p>The infrastructure for hybrid quantum–classical computing is arriving ahead of the applications. NVIDIA's NVQLink, which connects quantum processors to GPU supercomputers, became publicly available through CUDA-Q at GTC 2026, and more than a dozen supercomputing centers, including Jülich, Pawsey and CINECA, are integrating quantum processors with GPU clusters (<a href="https://nvidianews.nvidia.com/news/scientific-supercomputing-centers-nvqlink-grace-blackwell-quantum-processors">NVIDIA</a>; <a href="https://www.hpcwire.com/2026/01/21/how-nvidia-plans-to-usher-in-the-age-of-the-quantum-accelerated-supercomputers-with-nvqlink-and-cuda-q/">HPCwire</a>). The near-term payoff of that integration is GPU-based error decoding and calibration, not application speedups. The same GPU clusters are also the main tool for refuting quantum advantage claims.</p>
+<p>Consultancy forecasts reflect this uncertainty. McKinsey's April 2026 Monitor projects <strong>$1.3–2.7 trillion of economic value by 2035</strong> and counts more than 300 adopting companies (<a href="https://www.mckinsey.com/capabilities/mckinsey-technology/our-insights/mckinsey-quantum-technology-monitor-2026-a-commercial-tipping-point">McKinsey</a>). BCG projects <strong>$450–850 billion by 2040</strong>, but only <strong>$100–500 million a year</strong> before fault tolerance, and has acknowledged its earlier near-term assumptions were "optimistic" (<a href="https://www.bcg.com/publications/2024/long-term-forecast-for-quantum-computing-still-looks-bright">BCG</a>). These are upper-bound "value at stake" scenarios. One critique notes that McKinsey's figures do not separate quantum's contribution from AI and ordinary modernization (<a href="https://postquantum.com/quantum-computing/mckinsey-quantum-finance-600b/">PostQuantum</a>).</p>
+<h2 id="investment">Record funding meets deflating public valuations: the investment landscape</h2>
+<p class="note"><em>This section is factual background for understanding the sector, not personalized investment advice. Share prices and market caps move daily. The figures are dated snapshots, several from secondary sources.</em></p>
+<p>Investors have funded quantum far ahead of its revenue. McKinsey counted <strong>$12.6 billion</strong> of quantum-technology start-up investment in 2025, <strong>6.3× the 2024 level</strong>, against industry revenue of just over <strong>$1 billion</strong> in 2025, projected to reach $4.4 billion by 2028 (<a href="https://www.mckinsey.com/capabilities/mckinsey-technology/our-insights/mckinsey-quantum-technology-monitor-2026-a-commercial-tipping-point">McKinsey</a>; <a href="https://postquantum.com/industry-news/mckinsey-quantum-monitor-2026/">PostQuantum</a>). Crunchbase separately reports a record of just over <strong>$6.5 billion</strong> in quantum-computing venture funding in 2026 (via secondary coverage: <a href="https://chipdispatch.com/articles/6-5-billion-flowed-into-quantum-startups">Chip Dispatch</a>). The two figures differ in scope and should not be compared directly. Public markets moved the opposite way. As of 18 December 2026, IonQ was <strong>down about 20%</strong> for the year, Rigetti <strong>about 43%</strong> and D-Wave <strong>about 61%</strong> (<a href="https://247wallst.com/investing/2026/12/18/ionq-is-down-20-in-2026-despite-todays-8-jump-as-quantum-stocks-rally-what-will-it-take-to-get-ionq-stock-back-to-45/">24/7 Wall St.</a>). Commentators cite dilution, Treasury yields above 5.3% and stretched valuations as drivers (<a href="https://adalytica.com/news/quantum-stocks-slide-valuations-reprice-6bd868be">Adalytica</a>).</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Company (ticker)</th>
+<th>Technology</th>
+<th>Q3 2026 revenue</th>
+<th>Cash &amp; investments (latest)</th>
+<th>Notable 2026 facts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IonQ (IONQ)</td>
+<td>Trapped ion + acquisitions</td>
+<td>$173.8M (SkyWater foundry ~$83.5M of it)</td>
+<td>$1.7B; $3.7B pro forma after $2B raise</td>
+<td>FY26 guidance $505–515M; $1.2B backlog; GAAP profit from non-cash warrant gain; adj. EBITDA loss ~$133.6M</td>
+</tr>
+<tr>
+<td>Quantinuum (QNT)</td>
+<td>Trapped ion</td>
+<td>~$9.05M</td>
+<td>$1.94B</td>
+<td>IPO at $60 in June; ~39% below IPO price on 6 Nov; adj. EBITDA loss ~$80.5M</td>
+</tr>
+<tr>
+<td>Infleqtion (INFQ)</td>
+<td>Neutral atom</td>
+<td>$9.1M (missed consensus)</td>
+<td>~$560M, no debt</td>
+<td>Listed via SPAC Feb 2026; ~$1.9B market cap on 4 Dec (secondary)</td>
+</tr>
+<tr>
+<td>Quantum Computing Inc. (QUBT)</td>
+<td>Photonics + acquisitions</td>
+<td>$9.5M</td>
+<td>~$1.3B</td>
+<td>Growth driven by three H1 2026 acquisitions</td>
+</tr>
+<tr>
+<td>D-Wave (QBTS)</td>
+<td>Annealing + gate model</td>
+<td>$4.51M</td>
+<td>$503.4M</td>
+<td>RPO $38.3M; cash down 40% after Quantum Circuits deal</td>
+</tr>
+<tr>
+<td>Rigetti (RGTI)</td>
+<td>Superconducting</td>
+<td>$1.4M (down 28% YoY)</td>
+<td>$497.1M</td>
+<td>FY guidance ~$20M depends on one Q4 delivery</td>
+</tr>
+</tbody>
+</table></div>
+<p class="note"><em>Sources: <a href="https://investors.ionq.com/news/news-details/2026/IonQ-Announces-Record-3Q26-Revenues-and-Raises-FY2026-Guidance-to-505---515-Million-as-Backlog-Grows-to-1-2-Billion/">IonQ IR</a>, <a href="https://www.sec.gov/Archives/edgar/data/0001824920/000119312526449779/ionq-ex99_1.htm">IonQ 8-K</a>, <a href="https://quantumcomputingreport.com/quantinuum-reports-q3-2026-results-revenue-soars-233-to-9-1m-full-year-outlook-raised-and-back-to-back-logical-fidelity-records/">Quantum Computing Report on Quantinuum</a>, <a href="https://kalkine.ca/news/technology/why-is-quantinuum-nasdaqqnt-up-2203-after-its-raised-revenue-outlook">Kalkine</a>, <a href="https://ir.infleqtion.com/news-events/press-releases/detail/219/infleqtion-reports-third-quarter-2026-record-revenue-results-achieves-30-logical-qubit-milestone-and-maintains-full-year-revenue-guidance">Infleqtion IR</a>, <a href="https://stockmarketwatch.com/themes/quantum-computing/rebound/december-2026">StockMarketWatch</a>, <a href="https://www.sec.gov/Archives/edgar/data/0001758009/000162828026072163/q3-26earningspressreleasex.htm">QUBT 8-K</a>, <a href="https://quantumcomputingreport.com/d-wave-reports-q3-2026-results-revenue-up-21-yoy-rpo-surges-1221-to-38-3m-and-finalizes-100m-chips-act-agreement/">Quantum Computing Report on D-Wave</a>, <a href="https://thequantuminsider.com/2026/11/11/rigetti-q3-2026-results-quantum-computing-roadmap/">The Quantum Insider on Rigetti</a>. IonQ's cash figure depends on definition: Quantum Computing Report counts only about $998M as cash plus short-term investments.</em></p>
+<h3>Five structural features shape the sector's financials</h3>
+<p><strong>First, headline revenue increasingly comes from acquisitions.</strong> IonQ's revenue is the largest in the sector, but much of it was bought. The SkyWater foundry acquisition, which closed 31 July 2026 for about $1.94 billion in total consideration, supplied nearly half of Q3 revenue (<a href="https://www.sec.gov/Archives/edgar/data/0001824920/000119312526449829/ionq-20260930.htm">IonQ 10-Q</a>). IonQ followed with a <strong>$1.3 billion all-stock purchase of Elisity</strong> and a <strong>$2 billion equity offering</strong> in October, and its shares fell 6% on the day (<a href="https://247wallst.com/investing/2026/10/14/ionq-falls-6-as-2b-equity-offering-follows-1-3b-elisity-stock-deal-d-wave-and-rigetti-retreat-4/">24/7 Wall St.</a>). D-Wave and QUBT also bought revenue in 2026. Organic quantum-computing revenue across the sector is therefore much smaller than reported totals.</p>
+<p><strong>Second, valuations are high relative to sales.</strong> Quantinuum opened at about <strong>$17.6 billion on roughly $31 million of 2025 revenue</strong>, more than 500× trailing sales. By November it traded about 39% below its $60 IPO price, with annualized volatility near 140% versus about 37% for the broad market (<a href="https://qz.com/quantinuum-ipo-nasdaq-debut-quantum-computing-060426">Quartz</a>; <a href="https://finimize.com/content/qnt-asset-snapshot">Finimize</a>). In Q3 its losses grew faster than revenue.</p>
+<p><strong>Third, private valuations kept rising after public ones fell.</strong> PsiQuantum raised $1 billion at a <strong>$7 billion</strong> valuation in September 2025, with NVIDIA participating (<a href="https://www.bloomberg.com/news/articles/2025-09-10/nvidia-backs-psiquantum-in-1-billion-round-at-7-billion-value">Bloomberg</a>). A reported $10.5 billion round in May 2026 is unconfirmed by any primary source (<a href="https://sacra.com/c/psiquantum/">Sacra</a>). Atom Computing reportedly raised at a $6 billion post-money valuation in December 2026 (secondary only: <a href="https://realtech.media/news/rt-b8f5acd2868ba483511a457a_quantum_computing_startups/">RealTech</a>).</p>
+<p><strong>Fourth, the U.S. government is now a shareholder.</strong> In May 2026 the Commerce Department signed letters of intent for <strong>$2.013 billion</strong> of CHIPS Act incentives in exchange for minority equity stakes in nine firms: IBM ($1 billion for a foundry subsidiary), GlobalFoundries, Atom Computing, Diraq, D-Wave, Infleqtion, PsiQuantum, Quantinuum and Rigetti (<a href="https://www.datacenterdynamics.com/en/news/us-dept-of-commerce-awards-nine-quantum-computing-companies-2bn-in-exchange-for-non-controlling-equity-stakes/">DatacenterDynamics</a>). Rigetti's CFO described the company's award as effectively "a $100 million equity offering with some stipulations," which means further dilution (<a href="https://247wallst.com/investing/2026/12/02/rigetti-vs-d-wave-quantum-stocks-under-10-each-counting-on-one-big-delivery/">24/7 Wall St.</a>).</p>
+<p><strong>Fifth, Big Tech's quantum exposure is real but financially immaterial.</strong> IBM is the most explicit. It reports more than $1.1 billion in cumulative quantum signings since 2017 and, on 10 December 2026, projected about <strong>$5 billion in annual quantum "book of business" by 2030</strong> and "$30 billion in revenue potential" within a decade (<a href="https://www.cnbc.com/2026/12/10/ibm-quantum-revenue-projection.html">CNBC</a>). Google and Microsoft do not disclose quantum revenue, and NVIDIA participates as an enabler and investor rather than a hardware vendor (<a href="https://market.us/press-release/quantum-computing-top-companies/">Market.us</a>).</p>
+<h3>Investment vehicles carry very different exposure</h3>
+<p>The ways to gain quantum exposure behaved very differently in 2026. The <strong>Defiance Quantum ETF (QTUM)</strong>, with roughly $6 billion in assets, returned <strong>+13.93% year-to-date through 30 November 2026</strong>, while the pure-plays fell. That is because QTUM holds many large AI, cloud and semiconductor companies alongside quantum specialists (<a href="https://www.defianceetfs.com/qtum/">Defiance</a>; <a href="https://finance.yahoo.com/markets/stocks/articles/quantum-fund-40-2026-just-203338154.html">Yahoo Finance</a>). Its 52-week range ran from $101.41 (30 March) to $170.00 (3 June, the day Quantinuum's IPO priced), and an earlier ~40% YTD gain in late summer had largely faded by November (<a href="https://digital.fidelity.com/prgw/digital/research/quote/dashboard/summary?symbol=QTUM">Fidelity</a>). Diversified "quantum" exposure in 2026 was therefore mostly a large-cap technology position. Pure-play equities offer concentrated exposure with high volatility, heavy dilution and revenue that depends on M&amp;A. Big Tech stocks offer quantum only as a small option inside much larger businesses. The best-funded private companies, such as PsiQuantum and Atom Computing, are generally not accessible to retail investors. Bulls point to growing backlogs (IonQ's $1.2 billion of remaining performance obligations, D-Wave's RPO up twelve-fold) and IBM's projections. Bears point to a sector whose combined Q3 2026 pure-play revenue was about $205 million against public and private valuations totaling tens of billions. A gap of that size can close only through technical progress that this report's earlier sections suggest will take until roughly 2029–2033 to arrive.</p>
+<h2 id="security">Cryptography, not computation, is quantum computing's first real-world cost</h2>
+<p>Quantum computing's largest effect so far is the cost of defending against it. Policy now assumes that a cryptographically relevant quantum computer (CRQC) is a planning-horizon risk. The Global Risk Institute's latest Quantum Threat Timeline survey of 26 experts puts a CRQC, defined as breaking RSA-2048 within 24 hours, at <strong>28–49% likely within 10 years</strong> and <strong>51–70% within 15 years</strong>. The 10-year figure is the highest in the series (<a href="https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/">GRI</a>; <a href="https://8928696.fs1.hubspotusercontent-na1.net/hubfs/8928696/evolutionQ_GRI-Quantum_Threat_Timeline_report-2025.pdf">evolutionQ PDF</a>). Critics note that this is a small opinion panel that may lag the latest resource estimates (<a href="https://postquantum.com/security-pqc/quantum-threat-timeline-report-2025/">PostQuantum</a>). The "harvest now, decrypt later" threat model means data that must stay confidential for more than a decade is plausibly already exposed. Adversaries can record encrypted traffic today and decrypt it once a CRQC exists, and that is why every government roadmap migrates key exchange first (<a href="https://www.centerforcybersecuritypolicy.org/insights-and-research/from-strategy-to-implementation-the-white-house-accelerates-the-federal-transition-to-post-quantum-cryptography">Center for Cybersecurity Policy &amp; Law</a>). No specific state harvesting campaign has been publicly documented. The threat is widely assumed rather than observed.</p>
+<h3>Post-quantum standards are mostly settled, and deadlines converge on 2030 and 2035</h3>
+<p>NIST finalized the core post-quantum standards in August 2024: <strong>FIPS 203 (ML-KEM)</strong> for key exchange, and <strong>FIPS 204 (ML-DSA)</strong> and <strong>FIPS 205 (SLH-DSA)</strong> for signatures (<a href="https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards">NIST</a>). It chose HQC as a backup key-exchange algorithm in March 2025 (<a href="https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption">NIST</a>). The compact Falcon-based signature standard, FIPS 206, was still unpublished as of December 2026, according to a single secondary source (<a href="https://brandefense.io/pqc/standards/fips-206-fn-dsa/">Brandefense</a>). In 2026 the deadlines became binding policy.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Jurisdiction / instrument</th>
+<th>Key milestones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NIST IR 8547 (final 27 Oct 2026)</td>
+<td>RSA/ECC deprecated after 2030, disallowed after 2035 (sources disagree on whether all key strengths are deprecated in 2030)</td>
+</tr>
+<tr>
+<td>US EO 14412 (22 Jun 2026)</td>
+<td>PQC key establishment for high-impact federal systems by end-2030; PQC signatures by end-2031; contractor rule targeting 2030</td>
+</tr>
+<tr>
+<td>OMB M-26-15 (24 Jun 2026)</td>
+<td>TLS 1.3 or successor by 2 Jan 2030; inventory and replace systems that cannot support PQC</td>
+</tr>
+<tr>
+<td>NSA CNSA 2.0</td>
+<td>New national-security-system acquisitions compliant from 1 Jan 2027; exclusive use phased in 2030–2033</td>
+</tr>
+<tr>
+<td>UK NCSC</td>
+<td>Inventory and plan by 2028; priority migrations by 2031; complete by 2035 (urgent-action advisory Dec 2026)</td>
+</tr>
+<tr>
+<td>EU NIS Cooperation Group roadmap</td>
+<td>National strategies and inventories begun by end-2026; critical infrastructure no later than 2030</td>
+</tr>
+</tbody>
+</table></div>
+<p class="note"><em>Sources: <a href="https://www.encryptionconsulting.com/nist-ir-8547-final-pqc-transition/">Encryption Consulting</a>, <a href="https://www.cybersecuritydive.com/news/quantum-cryptography-white-house-executive-order/823530/">Cybersecurity Dive</a>, <a href="https://datamatters.sidley.com/2026/07/01/white-house-issues-executive-orders-on-quantum-innovation-and-security/">Sidley</a>, <a href="https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf">OMB M-26-15</a>, <a href="https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/07/CSA_research_note_pqc_compliance_mandate_convergence_20260710-csa-styled.pdf">Cloud Security Alliance</a>, <a href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines">NCSC</a>, <a href="https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography">NCSC Dec 2026</a>, <a href="https://thequantuminsider.com/2026/08/07/post-quantum-cryptography-timelines/">The Quantum Insider</a>.</em></p>
+<p>On the public web, migration of key exchange is largely done. Hybrid post-quantum key agreement protected <strong>71.22% of human HTTPS requests</strong> to Cloudflare in October 2026, up from 46.64% a year earlier, helped by Chrome's default since 2024 and Apple turning on hybrid ML-KEM TLS by default in its 2025 operating systems (<a href="https://technologychecker.io/blog/post-quantum-encryption-statistics">TechnologyChecker.io</a>, secondary; <a href="https://support.apple.com/guide/security/quantum-secure-cryptography-apple-devices-secc7c82e533/web">Apple Platform Security</a>). The hard parts remain. Only about <strong>15–18% of origin servers</strong> that Cloudflare scanned supported ML-KEM (<a href="https://technologychecker.io/blog/post-quantum-encryption-statistics">TechnologyChecker.io</a>). Post-quantum certificates and signatures are not deployed at web scale, and long-lived embedded and industrial systems lag further.</p>
+<h3>Bitcoin and other ECC-based systems face an earlier threat and a governance problem</h3>
+<p>Elliptic-curve cryptography falls to fewer qubits than RSA. A March 2026 Google Quantum AI estimate, known only through secondary summaries, puts breaking Bitcoin's secp256k1 at <strong>under 500,000 physical qubits in roughly 9–23 minutes</strong>. That is fast enough, in principle, to race a transaction within Bitcoin's ~10-minute block window (<a href="https://postquantum.com/post-quantum/bitcoin-quantum-risk-closer-ecc/">PostQuantum</a>; <a href="https://www.secsig.org/research-library/security-foundations/quantum-bitcoin/">SecSIG</a>). Coins at addresses with revealed public keys, including early Satoshi-era outputs, are exposed. Bitcoin's main response, <strong>BIP-360</strong>, was merged as a draft on 11 February 2026 but has not been activated. A companion proposal, BIP-361, would phase out vulnerable signatures and could effectively freeze coins that are never migrated (<a href="https://www.tftc.io/bitcoin-post-quantum-migration-pubkey">TFTC</a>). For cryptocurrencies the binding constraint is reaching consensus on a soft fork, not cryptography, and that makes them plausible first high-profile CRQC targets.</p>
+<h3>Industrial policy turns quantum into a sovereignty contest</h3>
+<p>Governments have moved from research grants to ownership, procurement and supply-chain control. In the US, the executive branch moved ahead of Congress. Two June 2026 executive orders covered innovation (EO 14413) and cryptographic security (EO 14412), and Commerce took CHIPS equity stakes (<a href="https://www.insideprivacy.com/cybersecurity-2/trump-administration-releases-two-executive-orders-on-quantum/">Covington</a>). The National Quantum Initiative, whose authorization lapsed in 2023, still awaits reauthorization: S.3597 cleared committee unanimously but sits on the Senate calendar (<a href="https://www.congress.gov/bill/119th-congress/senate-bill/3597/all-info">Congress.gov</a>). China's 15th Five-Year Plan, adopted March 2026, ranks quantum <strong>first among seven "future industries"</strong> and shifts support toward procurement and commercialization (<a href="https://www.china-briefing.com/news/chinas-quantum-technology-15th-fyp-commercialization/">China Briefing</a>). The European Commission proposed an <strong>EU Quantum Act</strong> on 25 November 2026, alongside a Sovereign Tech Equity Fund, with procurement preferences for "Union controlled entities". Its budget is disputed: one outlet reports a €50 billion fund, while the Commission FAQ reportedly says no fixed budget is allocated (<a href="https://digital-strategy.ec.europa.eu/en/news/commission-proposes-quantum-act-and-new-sovereign-tech-equity-fund-strengthen-europes-industrial">European Commission</a>; <a href="https://ghalbouniconsulting.substack.com/p/eu-quantum-act-proposal">Ghalbouni Consulting</a>). The UK reportedly added up to £2 billion over four years in March 2026, a figure found only in secondary coverage (<a href="https://www.freequantumcomputing.com/guides/quantum-computing-government-funding-by-country-2026/">Free Quantum Computing guide</a>). National funding totals mix currencies, time horizons and public and private money, and should not be ranked against each other.</p>
+<p>The US–China contest is now one of volume against impact. MIT's 2026 Quantum Index reports that China filed <strong>9,790 quantum patents in 2025, about 4× the US total</strong>. US-affiliated patents, however, account for 55% of the most-cited error-correction patents, and US companies make <strong>23 of the world's 56 commercially available quantum processors</strong>, against China's 6 (<a href="https://qir.mit.edu/wp-content/uploads/2026/10/MIT-QIR-2026.pdf">MIT QIR 2026</a>). Evidence on export controls in 2026 conflicts. One tracker reports that BIS went about a year without adding any entities after the fall-2025 trade truce, while another source describes an August 2026 action that included Chinese quantum entities (<a href="https://crossgov.com/export-control-pressure-index-reads-33.9-as-bis-goes-a-year-without-an-entity-list-addition-and-beijing-keeps-countering/">CrossGov</a>; <a href="https://www.cncmachiningfactory.com/2026/08/bis-entity-list-80-entities-export-control-cnc-machining/">CNC Machining Factory</a>). The more specific tracker suggests quantum export policy is now tied to broader trade bargaining.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>The central fact of late 2026 is that the timeline toward fault tolerance and the timeline of cryptographic risk now move together, and the cryptographic one is the more consequential. Each algorithmic cut in qubit requirements, such as the fall from 20 million to about 100,000 for RSA-2048 or the estimate of under 500,000 for Bitcoin's curve, shortens the threat horizon as much as a hardware milestone would. Meanwhile the useful applications keep receding, because classical methods absorb the easy targets. Organizations therefore face a lopsided situation: the case for quantum <em>adoption</em> is speculative before about 2029, while the case for quantum <em>defense</em> is already settled by regulation, with inventories due now and key-exchange migration due by 2030. The overlooked risk sits in slow-moving systems: signatures, PKI, embedded devices and blockchains whose governance cannot move quickly.</p>
+<p>For anyone weighing the sector financially, the key point is that markets are pricing companies before the scientific uncertainty is resolved. Which modality reaches fault tolerance first is still open. Ions lead on quality, neutral atoms on scale and superconducting chips on speed, and even Google now backs two of these approaches. The likely decision points in 2027–2029 are Quantinuum's Sol, IBM's re-sequenced Kookaburra and Starling path, DARPA's Stage C verdicts, and whether any advantage claim survives classical rebuttal on a problem someone would pay to solve. Until one of those resolves, revenue in this sector will keep coming mostly from acquisitions, government contracts and research access rather than from quantum computing outperforming classical alternatives.</p>
+</div></main>
+
+<footer class="band"><div class="wrap">
+<p>Compiled from web research on 20 December 2026. Figures are as reported by the cited sources; several are single-source or company-reported and are flagged where they appear. Nothing here is personalised investment advice.</p>
+</div></footer>
+
+<script>
+{
+const years=["2024","2026","2027","2029","2030","2033","2035"];
+const lanes=[
+ ["Building it",[
+  "Google Willow: error correction works below threshold",
+  "Magic-state cultivation shown; Helios 99.921% fidelity; IBM Kookaburra absent",
+  "Quantinuum Sol expected (Q1)",
+  "IBM Starling and Quantinuum Apollo fault-tolerance targets",
+  "",
+  "IBM Blue Jay (~2,000 logical qubits); DARPA QBI utility-scale question",
+  ""]],
+ ["Defending against it",[
+  "NIST finalizes FIPS 203, 204, 205",
+  "NIST IR 8547 final; US EO 14412 and OMB M-26-15",
+  "NSA CNSA 2.0 applies to new acquisitions (1 Jan)",
+  "",
+  "RSA/ECC deprecated; US federal PQC key exchange due; EU critical infrastructure",
+  "",
+  "RSA/ECC disallowed; UK migration complete"]]
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let h='<div class="corner"></div>'+years.map(y=>`<div class="yr${y==="2026"?" now":""}">${y}${y==="2026"?" · now":""}</div>`).join('');
+for(const [name,cells] of lanes){
+ h+=`<div class="lane">${esc(name)}</div>`+cells.map((t,i)=>t?`<div class="c" data-y="${years[i]}" data-l="${esc(name)}">${esc(t)}</div>`:'<div class="c"></div>').join('');
+}
+document.getElementById('tl').innerHTML=h;
+}
+</script>
+</body>
+</html>
